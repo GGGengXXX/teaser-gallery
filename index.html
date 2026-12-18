@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Model &amp; Robotics Paper Teaser Gallery</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --blue: #3447e6;
+    --blue-soft: #eef2ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--body);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { border-color: #cbd5e1; color: var(--ink); }
+  .tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 26px 24px 64px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+  }
+  .card-head {
+    padding: 15px 18px 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .num {
+    flex-shrink: 0;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .org {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .img-wrap {
+    background: #ffffff;
+    padding: 8px 16px 12px;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+  }
+  .card-foot {
+    padding: 12px 18px 16px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .style-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .arxiv-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .arxiv-link:hover { color: var(--blue); text-decoration: underline; }
+  .note {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--body);
+  }
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.90);
+    backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-img {
+    max-width: 94vw;
+    max-height: 82vh;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    object-fit: contain;
+  }
+  .lb-bar {
+    margin-top: 14px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lb-bar a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+  .lb-bar a:hover { text-decoration: underline; }
+  .lb-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .lb-prev { left: 18px; }
+  .lb-next { right: 18px; }
+  .lb-close {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .lb-close:hover { background: rgba(255, 255, 255, 0.3); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Paper Teaser Visual Reference Gallery</h1>
+      <p>点击任意图片可全屏放大（支持键盘 ← / → / Esc 切换）</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-group="studio">2025–2026 旗舰视觉组 (10)</button>
+      <button class="tab" data-group="classic">经典具身 / VLA 组 (10)</button>
+      <button class="tab" data-group="all">全部 (20)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  <div class="lb-bar">
+    <strong id="lbTitle"></strong>
+    <span id="lbNote"></span>
+    <a id="lbLink" target="_blank" rel="noopener">arXiv 原文 ↗</a>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  // Batch 2: Studio-Designed 2025-2026 Flagships
+  {
+    group: 'studio', idx: '#1', title: 'Matrix-Game 4.0', org: 'Skywork AI · 2026',
+    arxiv: '2610.27999', img: 'imgs/s_01_matrix_game4.webp',
+    tag: '宣言式大标题 + 架构闭环 + 性能大字报',
+    note: '顶部一句话核心主张 + 极简架构闭环 + 斜切对比 + 底部清爽的延迟/FPS 卡片（83 FPS / 57 FPS），叙事和视觉节奏俱佳。'
+  },
+  {
+    group: 'studio', idx: '#2', title: 'GR-3 Technical Report', org: 'ByteDance Seed · 2025',
+    arxiv: '2507.15493', img: 'imgs/s_02_gr3_seed.webp',
+    tag: '中心发光核心 + 上下对称光流',
+    note: '中间极具辨识度的发光蓝核心胶囊，用轻盈虚化浅底与柔和光带把多源数据与下游任务统一起来。'
+  },
+  {
+    group: 'studio', idx: '#3', title: 'GigaWorld-1', org: 'GigaAI / Tsinghua · 2026',
+    arxiv: '2607.02642', img: 'imgs/s_03_gigaworld1.webp',
+    tag: '定制 3D 矢量图示 + 评测闭环',
+    note: '用定制 3D 矢量小图标代替杂乱截图，清晰左右对比 Real-World vs. World Model Evaluation，底部接定量雷达/柱状图。'
+  },
+  {
+    group: 'studio', idx: '#4', title: 'HunyuanWorld 1.0', org: 'Tencent Hunyuan · 2025',
+    arxiv: '2507.21809', img: 'imgs/s_04_hunyuanworld.webp',
+    tag: '不对称 Bento 大片画报风',
+    note: '不对称 Bento 拼版 + 深色渐变蒙版压住边缘噪点，精致白色标题直接浮在大图上，高级感很强。'
+  },
+  {
+    group: 'studio', idx: '#5', title: 'LingBot-World 2.0', org: 'Robbyant · 2026',
+    arxiv: '2607.07534', img: 'imgs/s_05_lingbot2.webp',
+    tag: '几何斜切马赛克 + 中央品牌徽标',
+    note: '用强烈几何斜切与中央标志性发光徽标把多个场景融成一张电影海报级主视觉。'
+  },
+  {
+    group: 'studio', idx: '#6', title: 'LingBot-World 1.0', org: 'Robbyant · 2026',
+    arxiv: '2601.20540', img: 'imgs/s_06_lingbot1.webp',
+    tag: '纯图无框拼贴 + 悬浮 3D 交互控件',
+    note: '零外框、零多余文字，只靠画面上悬浮的 3D 交互控件（W A S D）一眼点明“实时可交互世界”。'
+  },
+  {
+    group: 'studio', idx: '#7', title: 'VGGT', org: 'Oxford VGG / Meta AI · CVPR Best Paper',
+    arxiv: '2503.11651', img: 'imgs/s_07_vggt.webp',
+    tag: '极简 3D 几何冲击 + 零废话排版',
+    note: '几乎零文字，左输入 → 中间超干净 3D 几何主视觉 → 右侧彩色深度/轨迹输出，极具顶级视觉论文气场。'
+  },
+  {
+    group: 'studio', idx: '#8', title: 'TRELLIS', org: 'Microsoft Research Asia · 2025',
+    arxiv: '2412.01506', img: 'imgs/s_08_trellis.webp',
+    tag: '纯白悬浮 3D 资产 + 极简淡灰分区',
+    note: '主体从杂乱背景里彻底抠出，做成干净的 3D 悬浮物体放在淡灰圆角区，用极细优雅箭头串联。'
+  },
+  {
+    group: 'studio', idx: '#9', title: 'GigaWorld-0', org: 'GigaAI · 2025',
+    arxiv: '2511.19861', img: 'imgs/s_09_gigaworld0.webp',
+    tag: '毛玻璃渐变丝带 + 能力矩阵',
+    note: '用轻盈的毛玻璃蓝白渐变条叠加在图底，大幅弱化普通实验画面的杂乱感，整体秩序极佳。'
+  },
+  {
+    group: 'studio', idx: '#10', title: 'PhysTwin', org: 'Stanford / UIUC · 2025',
+    arxiv: '2503.17973', img: 'imgs/s_10_phystwin.webp',
+    tag: '白底 3D 物理网格 + 数字孪生流',
+    note: '以干净的白底 3D 物理网格与数字孪生为主舞台，右下角配极简的应用演示框（Teleoperation / Planning）。'
+  },
+
+  // Batch 1: Classic Robotics / VLA References
+  {
+    group: 'classic', idx: 'C1', title: 'π₀.₅ (pi0.5)', org: 'Physical Intelligence · 2025',
+    arxiv: '2504.16054', img: 'imgs/c_01_pi05.webp',
+    tag: '软莫兰迪三栏架构 + 中央主场景',
+    note: '低饱和暖米色与雾霾蓝柔和“兜住”杂乱原始数据，中间突出架构与单一主部署画面。'
+  },
+  {
+    group: 'classic', idx: 'C2', title: 'π₀ (pi0)', org: 'Physical Intelligence · 2024',
+    arxiv: '2410.24164', img: 'imgs/c_02_pi0.webp',
+    tag: '粉彩分区数据-模型-部署流',
+    note: '左数据 → 中模型 → 右下游能力经典三栏，用粉彩底色软化所有小图边缘。'
+  },
+  {
+    group: 'classic', idx: 'C3', title: 'V-JEPA 2', org: 'Meta FAIR · 2025',
+    arxiv: '2506.09985', img: 'imgs/c_03_vjepa2.webp',
+    tag: '极简淡色架构流程图',
+    note: '全图 80% 为极低饱和的清爽架构流，几乎不靠实拍照片撑场面。'
+  },
+  {
+    group: 'classic', idx: 'C4', title: 'DreamGen', org: 'NVIDIA · 2025',
+    arxiv: '2505.12705', img: 'imgs/c_04_dreamgen.webp',
+    tag: '上概念流程 + 下三能力卡片',
+    note: '白底极简矢量图标讲清“初始帧 → 世界模型合成 → 伪动作提取”核心机制。'
+  },
+  {
+    group: 'classic', idx: 'C5', title: 'RoboTwin 2.0', org: 'Shanghai AI Lab · 2025',
+    arxiv: '2506.18088', img: 'imgs/c_05_robotwin2.webp',
+    tag: '中央 3D 视觉核 + 下方定量/特性卡',
+    note: '上部 3D 渲染视觉核营造冲击力，下部整齐排列性能提升曲线与域随机化示意。'
+  },
+  {
+    group: 'classic', idx: 'C6', title: 'OpenVLA', org: 'Stanford / UC Berkeley · 2024',
+    arxiv: '2406.09246', img: 'imgs/c_06_openvla.webp',
+    tag: '清爽三段式矢量插画架构',
+    note: '扁平矢量机器人插画 + Data → Model → Closed-Loop Control 清爽三段式布局。'
+  },
+  {
+    group: 'classic', idx: 'C7', title: 'UniSim', org: 'Google DeepMind / Berkeley · 2023',
+    arxiv: '2310.06114', img: 'imgs/c_07_unisim.webp',
+    tag: '通用仿真器中枢拓扑图',
+    note: '异构世界数据汇聚到中央 3D 仿真核，结构一眼明了。'
+  },
+  {
+    group: 'classic', idx: 'C8', title: 'SIMPLER', org: 'UC Berkeley / DeepMind · 2024',
+    arxiv: '2405.05941', img: 'imgs/c_08_simpler.webp',
+    tag: '痛点对比 + 相关性散点图',
+    note: '左侧红/绿对比真机痛点与仿真优势，右侧大方舒展的相关性散点图。'
+  },
+  {
+    group: 'classic', idx: 'C9', title: 'Octo', org: 'UC Berkeley · 2024',
+    arxiv: '2405.12213', img: 'imgs/c_09_octo.webp',
+    tag: '拼图模块 + 矢量图标中枢',
+    note: '多模态输入输出抽象成咬合拼图与线框图标，清晰且有辨识度。'
+  },
+  {
+    group: 'classic', idx: 'C10', title: 'Genie', org: 'Google DeepMind · 2024',
+    arxiv: '2402.15391', img: 'imgs/c_10_genie.webp',
+    tag: '极简隐喻（Prompt → 世界核 → 交互）',
+    note: '大面积纯白留白 + 标志性隐喻图标，一眼记住可交互世界模型定位。'
+  }
+];
+
+let currentGroup = 'studio';
+let visibleItems = [];
+let lbIdx = 0;
+
+const grid = document.getElementById('grid');
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbTitle = document.getElementById('lbTitle');
+const lbNote = document.getElementById('lbNote');
+const lbLink = document.getElementById('lbLink');
+
+function render() {
+  visibleItems = currentGroup === 'all' ? ITEMS : ITEMS.filter(x => x.group === currentGroup);
+  grid.innerHTML = '';
+  visibleItems.forEach((item, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="num">${item.idx}</span>
+          <h2 class="card-title">${item.title}</h2>
+        </div>
+        <span class="org">${item.org}</span>
+      </div>
+      <div class="img-wrap" data-i="${i}">
+        <img src="${item.img}" alt="${item.title}" loading="lazy">
+      </div>
+      <div class="card-foot">
+        <div class="tag-row">
+          <span class="style-tag">${item.tag}</span>
+          <a class="arxiv-link" href="https://arxiv.org/abs/${item.arxiv}" target="_blank" rel="noopener">arXiv:${item.arxiv} ↗</a>
+        </div>
+        <p class="note">${item.note}</p>
+      </div>
+    `;
+    card.querySelector('.img-wrap').addEventListener('click', () => openLb(i));
+    grid.appendChild(card);
+  });
+}
+
+function openLb(i) {
+  lbIdx = (i + visibleItems.length) % visibleItems.length;
+  const item = visibleItems[lbIdx];
+  lbImg.src = item.img;
+  lbImg.alt = item.title;
+  lbTitle.textContent = `${item.idx} ${item.title} (${item.org})`;
+  lbNote.textContent = item.tag;
+  lbLink.href = `https://arxiv.org/abs/${item.arxiv}`;
+  lb.classList.add('open');
+}
+
+document.getElementById('lbClose').onclick = () => lb.classList.remove('open');
+document.getElementById('lbPrev').onclick = () => openLb(lbIdx - 1);
+document.getElementById('lbNext').onclick = () => openLb(lbIdx + 1);
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', (e) => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+  if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+});
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentGroup = btn.dataset.group;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
